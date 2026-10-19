@@ -1,6 +1,6 @@
 # Predicting Credit Card Default from Payment History
 
-CSE 2600 final project (mock draft). Team: Ritheesh Ramakrishnan, Parth Patel, Daksh Goswami.
+CSE 2600 final project. Team: Ritheesh Ramakrishnan, Parth Patel, Daksh Goswami.
 
 The full write-up is in the [project wiki](https://github.com/ritheeshkramakrishnan/final-project-2600/wiki). The source pages are in [`wiki/`](wiki/).
 
