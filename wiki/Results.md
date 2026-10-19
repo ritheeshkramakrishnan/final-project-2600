@@ -2,7 +2,7 @@
 
 [Home](Home) | [Data](Data) | [Methods](Methods) | **Results** | [Discussion](Discussion)
 
-All numbers come from [`results/metrics.json`](https://github.com/ritheeshkramakrishnan/cse2600-credit-default/blob/main/results/metrics.json), produced by [`src/model.py`](https://github.com/ritheeshkramakrishnan/cse2600-credit-default/blob/main/src/model.py). The test set has 6,000 clients, of whom 1,327 defaulted.
+All numbers come from [`results/metrics.json`](https://github.com/ritheeshkramakrishnan/final-project-2600/blob/main/results/metrics.json), produced by [`src/model.py`](https://github.com/ritheeshkramakrishnan/final-project-2600/blob/main/src/model.py). The test set has 6,000 clients, of whom 1,327 defaulted.
 
 ## Headline Metrics (held-out test set)
 
@@ -18,7 +18,7 @@ Cross-validation AUC (5-fold, training set) was 0.764 ± 0.006 for LR and 0.786 
 
 ## ROC and Precision-Recall Curves
 
-![ROC and PR curves](https://raw.githubusercontent.com/ritheeshkramakrishnan/cse2600-credit-default/main/figures/model_roc_pr.png)
+![ROC and PR curves](https://raw.githubusercontent.com/ritheeshkramakrishnan/final-project-2600/main/figures/model_roc_pr.png)
 
 - The RF curve sits above LR across nearly the whole ROC range. The gap is not concentrated at one operating point.
 - In PR space the gap is wider (0.556 vs. 0.497 average precision). RF's advantage is largest among the highest-risk clients, which is where a bank would act first.
@@ -26,7 +26,7 @@ Cross-validation AUC (5-fold, training set) was 0.764 ± 0.006 for LR and 0.786 
 
 ## Confusion Matrices
 
-![Confusion matrices](https://raw.githubusercontent.com/ritheeshkramakrishnan/cse2600-credit-default/main/figures/model_confusion.png)
+![Confusion matrices](https://raw.githubusercontent.com/ritheeshkramakrishnan/final-project-2600/main/figures/model_confusion.png)
 
 | | Logistic Regression | Random Forest | Difference |
 |---|---|---|---|
@@ -47,7 +47,7 @@ RF won in 100% of resamples. The interval excludes zero, so the improvement is n
 
 ## What Drives the Predictions
 
-![Feature importance](https://raw.githubusercontent.com/ritheeshkramakrishnan/cse2600-credit-default/main/figures/model_importance.png)
+![Feature importance](https://raw.githubusercontent.com/ritheeshkramakrishnan/final-project-2600/main/figures/model_importance.png)
 
 **Both models agree on the top three:** `PAY_1` (September status), `MAX_DELAY` (worst delay), and `N_LATE` (number of late months). Every one of these is a delinquency feature.
 
@@ -60,7 +60,7 @@ RF won in 100% of resamples. The interval excludes zero, so the improvement is n
 
 ## The Interaction Random Forest Learned
 
-![Partial dependence on PAY_1 and UTIL_1](https://raw.githubusercontent.com/ritheeshkramakrishnan/cse2600-credit-default/main/figures/model_interaction.png)
+![Partial dependence on PAY_1 and UTIL_1](https://raw.githubusercontent.com/ritheeshkramakrishnan/final-project-2600/main/figures/model_interaction.png)
 
 The plot shows the RF's average predicted risk as `PAY_1` and `UTIL_1` vary together, with every other feature left at its observed values.
 - **Most of the change runs along the `PAY_1` axis.** Risk climbs steeply between 0 and 2 months late, then flattens out. This is the step that logistic regression can only approximate with a straight line in log-odds.
@@ -71,7 +71,7 @@ This is the specific non-linearity that explains RF's advantage. Default risk is
 
 ## Calibration
 
-![Calibration curves](https://raw.githubusercontent.com/ritheeshkramakrishnan/cse2600-credit-default/main/figures/model_calibration.png)
+![Calibration curves](https://raw.githubusercontent.com/ritheeshkramakrishnan/final-project-2600/main/figures/model_calibration.png)
 
 **Both models over-predict risk.** When RF says 0.86, the observed default rate is 0.68; when either model says 0.2, it is about 0.06. This is expected, not a bug. `class_weight="balanced"` deliberately inflates the minority class during training, which shifts probabilities upward.
 - **It doesn't affect AUC or the confusion matrices**, which depend only on how clients are ranked.

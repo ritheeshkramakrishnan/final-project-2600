@@ -2,7 +2,7 @@
 
 [Home](Home) | [Data](Data) | **Methods** | [Results](Results) | [Discussion](Discussion)
 
-Code for this page: [`src/model.py`](https://github.com/ritheeshkramakrishnan/cse2600-credit-default/blob/main/src/model.py).
+Code for this page: [`src/model.py`](https://github.com/ritheeshkramakrishnan/final-project-2600/blob/main/src/model.py).
 
 ## Experimental Setup
 

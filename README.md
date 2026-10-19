@@ -2,7 +2,7 @@
 
 CSE 2600 final project (mock draft). Team: Ritheesh Ramakrishnan, Parth Patel, Daksh Goswami.
 
-The full write-up is in the [project wiki](https://github.com/ritheeshkramakrishnan/cse2600-credit-default/wiki). The source pages are in [`wiki/`](wiki/).
+The full write-up is in the [project wiki](https://github.com/ritheeshkramakrishnan/final-project-2600/wiki). The source pages are in [`wiki/`](wiki/).
 
 ## Result in One Line
 Random forest (test ROC-AUC **0.778**) beat logistic regression (**0.750**). The bootstrap 95% CI for the gap is [0.020, 0.036]. Recent payment delinquency drives both models.
@@ -31,8 +31,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 Random seed 42 throughout, so the numbers in the wiki should reproduce exactly.
 
 ## Publishing the Wiki
-1. Create the public repo `cse2600-credit-default` on GitHub and push this folder.
+1. Create the public repo `final-project-2600` on GitHub and push this folder.
 2. On GitHub, open the **Wiki** tab and create the first page. This initializes the wiki repo.
-3. `git clone https://github.com/ritheeshkramakrishnan/cse2600-credit-default.wiki.git`, copy `wiki/*.md` into it, then commit and push.
+3. `git clone https://github.com/ritheeshkramakrishnan/final-project-2600.wiki.git`, copy `wiki/*.md` into it, then commit and push.
 
 Images in the wiki load from `raw.githubusercontent.com/.../main/figures/`, so they appear once the main repo is pushed.

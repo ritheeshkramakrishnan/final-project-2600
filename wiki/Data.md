@@ -2,7 +2,7 @@
 
 [Home](Home) | **Data** | [Methods](Methods) | [Results](Results) | [Discussion](Discussion)
 
-Code for this page: [`src/explore.py`](https://github.com/ritheeshkramakrishnan/cse2600-credit-default/blob/main/src/explore.py). Full printed output: [`results/eda_output.txt`](https://github.com/ritheeshkramakrishnan/cse2600-credit-default/blob/main/results/eda_output.txt).
+Code for this page: [`src/explore.py`](https://github.com/ritheeshkramakrishnan/final-project-2600/blob/main/src/explore.py). Full printed output: [`results/eda_output.txt`](https://github.com/ritheeshkramakrishnan/final-project-2600/blob/main/results/eda_output.txt).
 
 ## Source
 
@@ -50,22 +50,22 @@ Two things stand out:
 - The relationship is not linear. The three "not late" codes (−2, −1, 0) all sit near 13–17%, then the rate jumps at one and two months late.
 - Correlation with `DEFAULT` falls steadily the further back the month is: 0.33 for September, 0.26, 0.24, 0.22, 0.20, and 0.19 for April. Recent behavior matters more.
 
-![Default rate by repayment status and credit limit](https://raw.githubusercontent.com/ritheeshkramakrishnan/cse2600-credit-default/main/figures/eda_overview.png)
+![Default rate by repayment status and credit limit](https://raw.githubusercontent.com/ritheeshkramakrishnan/final-project-2600/main/figures/eda_overview.png)
 
 **Demographics matter much less.**
 - Men default slightly more than women (24.2% vs. 20.8%).
 - Default rate is U-shaped in age: 26.7% for ages 21–25, a low of 19.4% for ages 31–35, and back up to 26.8% for ages 60 and over.
 - Every demographic variable has |r| < 0.05 with `DEFAULT`.
 
-![Default rate by demographic group](https://raw.githubusercontent.com/ritheeshkramakrishnan/cse2600-credit-default/main/figures/eda_demographics.png)
+![Default rate by demographic group](https://raw.githubusercontent.com/ritheeshkramakrishnan/final-project-2600/main/figures/eda_demographics.png)
 
 **Bill amounts barely correlate with default on their own (|r| ≤ 0.02).** They matter *relative to the credit limit*, which motivated the utilization features below. Among clients who were current in September (`PAY_1 = 0`), the default rate is 9.9% for those using less than half their limit and 15.7% for those using 80% or more. Among clients already two or more months late, utilization makes no difference (70.5% vs. 66.0%). A linear model cannot represent this kind of interaction by itself.
 
-![Correlation matrix](https://raw.githubusercontent.com/ritheeshkramakrishnan/cse2600-credit-default/main/figures/eda_correlation.png)
+![Correlation matrix](https://raw.githubusercontent.com/ritheeshkramakrishnan/final-project-2600/main/figures/eda_correlation.png)
 
 ## Data Quality Issues and Pre-processing
 
-Every step below is implemented in `preprocess()` in [`src/model.py`](https://github.com/ritheeshkramakrishnan/cse2600-credit-default/blob/main/src/model.py).
+Every step below is implemented in `preprocess()` in [`src/model.py`](https://github.com/ritheeshkramakrishnan/final-project-2600/blob/main/src/model.py).
 
 | # | Issue found | Evidence | Decision |
 |---|---|---|---|
@@ -79,7 +79,7 @@ Every step below is implemented in `preprocess()` in [`src/model.py`](https://gi
 
 There are **no missing values** in the raw data. (We checked: 0 nulls across all 25 columns.)
 
-![Skew before and after log transform](https://raw.githubusercontent.com/ritheeshkramakrishnan/cse2600-credit-default/main/figures/eda_skew.png)
+![Skew before and after log transform](https://raw.githubusercontent.com/ritheeshkramakrishnan/final-project-2600/main/figures/eda_skew.png)
 
 ### Engineered Features
 
