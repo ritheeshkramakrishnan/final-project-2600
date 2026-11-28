@@ -1,0 +1,123 @@
+
+======== Shape and integrity ========
+Rows, columns: (30000, 25)
+Missing values: 0
+Duplicate IDs: 0
+Duplicate rows (excluding ID): 35
+
+======== Target balance ========
+DEFAULT
+no default    23364
+default        6636
+Name: count, dtype: int64
+Default rate: 0.2212
+
+======== Undocumented category codes ========
+EDUCATION: {0: 14, 1: 10585, 2: 14030, 3: 4917, 4: 123, 5: 280, 6: 51}  -> undocumented rows: 345 ({0: 14, 5: 280, 6: 51})
+MARRIAGE: {0: 54, 1: 13659, 2: 15964, 3: 323}  -> undocumented rows: 54 ({0: 54})
+PAY_1 codes: {-2: 2759, -1: 5686, 0: 14737, 1: 3688, 2: 2667, 3: 322, 4: 76, 5: 26, 6: 11, 7: 9, 8: 19}
+
+======== Numeric summary (NT$) ========
+       LIMIT_BAL      AGE  BILL_AMT1  PAY_AMT1
+count    30000.0  30000.0    30000.0   30000.0
+mean    167484.0     35.0    51223.0    5664.0
+std     129748.0      9.0    73636.0   16563.0
+min      10000.0     21.0  -165580.0       0.0
+25%      50000.0     28.0     3559.0    1000.0
+50%     140000.0     34.0    22382.0    2100.0
+75%     240000.0     41.0    67091.0    5006.0
+max    1000000.0     79.0   964511.0  873552.0
+Rows with any negative bill: 1930
+Rows with BILL_AMT1 > LIMIT_BAL (over limit): 2115
+Rows with all six bills = 0 (inactive): 866
+
+======== Default rate by group ========
+By PAY_1:
+         rate      n
+PAY_1              
+-2     0.132   2759
+-1     0.168   5686
+ 0     0.128  14737
+ 1     0.339   3688
+ 2     0.691   2667
+ 3     0.758    322
+ 4     0.684     76
+ 5     0.500     26
+ 6     0.545     11
+ 7     0.778      9
+ 8     0.579     19
+By SEX (1=male, 2=female):
+       rate      n
+SEX              
+1    0.242  11888
+2    0.208  18112
+By EDUCATION:
+             rate      n
+EDUCATION              
+0          0.000     14
+1          0.192  10585
+2          0.237  14030
+3          0.252   4917
+4          0.057    123
+5          0.064    280
+6          0.157     51
+By AGE:
+            rate     n
+AGE                  
+(20, 25]  0.267  3871
+(25, 30]  0.201  7142
+(30, 35]  0.194  5796
+(35, 40]  0.216  4917
+(40, 50]  0.233  6005
+(50, 60]  0.252  1997
+(60, 80]  0.268   272
+By LIMIT_BAL decile:
+                         rate     n
+LIMIT_BAL                         
+(9999.999, 30000.0]    0.358  4081
+(30000.0, 50000.0]     0.272  3595
+(50000.0, 70000.0]     0.285  1556
+(70000.0, 100000.0]    0.245  3266
+(100000.0, 140000.0]   0.229  2792
+(140000.0, 180000.0]   0.174  3331
+(180000.0, 210000.0]   0.175  2487
+(210000.0, 270000.0]   0.163  2934
+(270000.0, 360000.0]   0.152  3482
+(360000.0, 1000000.0]  0.119  2476
+
+======== Correlation with DEFAULT ========
+PAY_1        0.325
+PAY_2        0.264
+PAY_3        0.235
+PAY_4        0.217
+PAY_5        0.204
+PAY_6        0.187
+LIMIT_BAL   -0.154
+PAY_AMT1    -0.073
+PAY_AMT2    -0.059
+PAY_AMT4    -0.057
+PAY_AMT3    -0.056
+PAY_AMT5    -0.055
+PAY_AMT6    -0.053
+SEX         -0.040
+EDUCATION    0.028
+MARRIAGE    -0.024
+BILL_AMT1   -0.020
+BILL_AMT2   -0.014
+BILL_AMT3   -0.014
+AGE          0.014
+BILL_AMT4   -0.010
+BILL_AMT5   -0.007
+BILL_AMT6   -0.005
+Name: DEFAULT, dtype: float64
+
+======== Multicollinearity among monthly bills ========
+           BILL_AMT1  BILL_AMT2  BILL_AMT3  BILL_AMT4  BILL_AMT5  BILL_AMT6
+BILL_AMT1       1.00       0.95       0.89       0.86       0.83       0.80
+BILL_AMT2       0.95       1.00       0.93       0.89       0.86       0.83
+BILL_AMT3       0.89       0.93       1.00       0.92       0.88       0.85
+BILL_AMT4       0.86       0.89       0.92       1.00       0.94       0.90
+BILL_AMT5       0.83       0.86       0.88       0.94       1.00       0.95
+BILL_AMT6       0.80       0.83       0.85       0.90       0.95       1.00
+
+Saved figures to /Users/ritheeshramakrishnan/Library/CloudStorage/OneDrive-UniversityofConnecticut/SEM 3/CSE 2600/Final Project 2600/figures
