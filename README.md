@@ -29,10 +29,3 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python src/model.py   # about 2-3 minutes (grid search)
 ```
 Random seed 42 throughout, so the numbers in the wiki should reproduce exactly.
-
-## Publishing the Wiki
-1. Create the public repo `final-project-2600` on GitHub and push this folder.
-2. On GitHub, open the **Wiki** tab and create the first page. This initializes the wiki repo.
-3. `git clone https://github.com/ritheeshkramakrishnan/final-project-2600.wiki.git`, copy `wiki/*.md` into it, then commit and push.
-
-Images in the wiki load from `raw.githubusercontent.com/.../main/figures/`, so they appear once the main repo is pushed.
